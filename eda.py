@@ -27,13 +27,13 @@ stop_trips = pd.merge(
     on="trip_id",
     how="left"
 )
-# stop_trips.to_csv(
-#     "data/stop_trips.txt",
-#     index=False
-# )
+stop_trips.to_csv(
+    "data/stop_trips.txt",
+    index=False
+)
 
 stop_frequency = (
-    stop_trips.groupby("stop_id")
+    stop_trips.groupby(["stop_id", "stop_name"])
     .size()
     .reset_index(name="total_arrivals")
 )
