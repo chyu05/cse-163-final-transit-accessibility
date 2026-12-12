@@ -31,10 +31,8 @@ python eda-test.py
 ```
 
 ## Python file descriptions:
-* code.py: 
+* code.py: Computes the data required for the project and the visualizations
 * code-test.py: Test file for code.py
 * eda.py: Exploratory Data Analysis that cleans the data and plots two graphs
 * eda-test.py: Test file for EDA
-* visualization.py: Creates and saves visualizations of the three research questions for this project (saved as .html and .png).
-
-A description of each submitted file that is relevant to running your project. All .py files must have descriptions in the README.md.
+* visualization.py: Creates and saves visualizations of the three research questions for this project (saved as .html and .png)
