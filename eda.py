@@ -1,25 +1,21 @@
 """"
 Charlie Yu
 CSE 163 AD
+This program conducts an exploratory data analysis of the datasets
+by cleaning the data and creating two graphs.
 """
 import pandas as pd
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-stops = pd.read_csv("data/stops.txt")
-trips = pd.read_csv("data/trips.txt")
-stop_times = pd.read_csv("data/stop_times.txt")
-neighborhoods = gpd.read_file("data/neighborhood_map_layers_8055519324566792909.geojson")
-frequent = gpd.read_file("data/Seattle_Transportation_Plan_Transit_Element_6449222131761451670.geojson")
-
-datasets = {
-    "stops": stops,
-    "trips": trips,
-    "stop_times": stop_times,
-    "neighborhoods": neighborhoods,
-    "frequent": frequent
-}
+stops = pd.read_csv("data/raw_data/stops.txt")
+trips = pd.read_csv("data/raw_data/trips.txt")
+stop_times = pd.read_csv("data/raw_data/stop_times.txt")
+neighborhoods = gpd.read_file(
+    "data/raw_data/neighborhood_map_layers.geojson")
+frequent = gpd.read_file(
+    "data/raw_data/STPTE.geojson")
 
 stop_trips = pd.merge(
     stop_times,

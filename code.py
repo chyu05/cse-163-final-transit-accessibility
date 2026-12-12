@@ -13,9 +13,9 @@ stops = pd.read_csv("data/raw_data/stops.txt")
 trips = pd.read_csv("data/raw_data/trips.txt")
 stop_times = pd.read_csv("data/raw_data/stop_times.txt")
 neighborhoods = gpd.read_file(
-    "data/raw_data/neighborhood_map_layers_8055519324566792909.geojson")
+    "data/raw_data/neighborhood_map_layers.geojson")
 frequent = gpd.read_file(
-    "data/raw_data/STPTE_6449222131761451670.geojson")
+    "data/raw_data/STPTE.geojson")
 
 # filter out columns
 stops = stops[["stop_id", "stop_name", "stop_lat", "stop_lon"]]
@@ -38,19 +38,14 @@ stop_frequency = (
 # sort data and take top 20 and bottom 20
 stop_frequency = stop_frequency.sort_values(by="total_arrivals",
                                             ascending=False)
-stop_frequency.to_csv(
-    "data/stop_frequency.csv",
-    index=False
-)
+stop_frequency.to_csv("data/stop_frequency.csv", index=False)
 stop_frequency_top = stop_frequency.head(20)
 stop_frequency_bottom = stop_frequency.tail(20)
 stop_frequency_combined = pd.concat(
     [stop_frequency_top, stop_frequency_bottom], ignore_index=True
 )
-stop_frequency_combined.to_csv(
-    "data/stop_frequency_combined.csv",
-    index=False
-)
+stop_frequency_combined.to_csv("data/stop_frequency_combined.csv",
+                               index=False)
 
 # RQ2: match stop coords and crs
 stop_locs = gpd.GeoDataFrame(stops,
@@ -76,13 +71,9 @@ neighborhood_counts = (
     .reset_index(name="total_stops")
 )
 neighborhood_counts = neighborhood_counts.sort_values(
-    by="total_stops",
-    ascending=False
-)
-neighborhood_counts.to_csv(
-    "data/neighborhood_stop_counts.csv",
-    index=False
-)
+    by="total_stops", ascending=False)
+neighborhood_counts.to_csv("data/neighborhood_stop_counts.csv",
+                           index=False)
 
 # RQ3:
 # use neighborhood boundaries to filter stops first
@@ -96,6 +87,4 @@ ftn_stops = gpd.sjoin_nearest(
 # ftn_stops = ftn_stops[ftn_stops["distance"] > 5280] (1 mile, no results)
 # ftn_stops = ftn_stops[ftn_stops["distance"] > 2640] (1/2 mile, no results)
 ftn_stops = ftn_stops[ftn_stops["distance"] > 1320]  # 60 results
-ftn_stops.to_csv(
-    "data/ftn_stops.csv"
-)
+ftn_stops.to_csv("data/ftn_stops.csv")
