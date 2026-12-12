@@ -35,10 +35,19 @@ stop_frequency = (
     .size().reset_index(name="total_arrivals")
 )
 
-# sort data and take top 20 and bottom 20
+# sort data and check for duplicate stop names
 stop_frequency = stop_frequency.sort_values(by="total_arrivals",
                                             ascending=False)
+dupe_checker = []
+for i in stop_frequency["stop_name"]:
+    if i not in dupe_checker:
+        dupe_checker.append(i)
+    else:
+        dupe_checker.append(f"{i} (2)")
+stop_frequency["stop_name2"] = dupe_checker
 stop_frequency.to_csv("data/stop_frequency.csv", index=False)
+
+# separating top 20 and bottom 20 to another .csv for easier viewing
 stop_frequency_top = stop_frequency.head(20)
 stop_frequency_bottom = stop_frequency.tail(20)
 stop_frequency_combined = pd.concat(
@@ -48,9 +57,9 @@ stop_frequency_combined.to_csv("data/stop_frequency_combined.csv",
                                index=False)
 
 # RQ2: match stop coords and crs
-stop_locs = gpd.GeoDataFrame(stops,
-                             geometry=gpd.points_from_xy(stops["stop_lon"],
-                                                         stops["stop_lat"]),
+stop_locs = gpd.GeoDataFrame(stop_frequency,
+                             geometry=gpd.points_from_xy(stop_frequency["stop_lon"],
+                                                         stop_frequency["stop_lat"]),
                              crs="EPSG:4326")
 
 # filter neighborhoods

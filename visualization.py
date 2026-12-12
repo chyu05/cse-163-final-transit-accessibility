@@ -19,17 +19,9 @@ neighborhoods = gpd.read_file(
 frequent = gpd.read_file(
     "data/raw_data/STPTE.geojson")
 
-# check for duplicate stop names
-stop_frequency = pd.read_csv("data/stop_frequency_combined.csv")
-dupe_checker = []
-for i in stop_frequency["stop_name"]:
-    if i not in dupe_checker:
-        dupe_checker.append(i)
-    else:
-        dupe_checker.append(f"{i} (2)")
-stop_frequency["stop_name2"] = dupe_checker
-
 # plot most and least arrivals bar plot
+stop_frequency = pd.read_csv("data/stop_frequency.csv")
+stop_frequency_combined = pd.read_csv("data/stop_frequency_combined.csv")
 rq1 = pe.bar(
     pd.concat([
         stop_frequency.head(20).assign(category="Most"),
@@ -59,14 +51,14 @@ rq1.write_image("bus-arrivals-comparison.png", width=2000, height=1000)
 # plot stop distribution scatter plot
 most_arrivals = stop_frequency.head(20)
 least_arrivals = stop_frequency.tail(20)
-normal_stops = stops[
-    ~stops["stop_name"].isin(most_arrivals["stop_name"]) &
-    ~stops["stop_name"].isin(least_arrivals["stop_name"])
+normal_stops = stop_frequency[
+    ~stop_frequency["stop_name2"].isin(most_arrivals["stop_name2"]) &
+    ~stop_frequency["stop_name2"].isin(least_arrivals["stop_name2"])
 ]
 rq2 = pe.scatter(
     normal_stops,
     x="stop_lon", y="stop_lat", opacity=0.5,
-    color_discrete_sequence=["black"], hover_name="stop_name",
+    color_discrete_sequence=["black"], hover_name="stop_name2",
     hover_data={"stop_lon": False, "stop_lat": False}
 )
 rq2.update_traces(marker=dict(size=3))
@@ -99,32 +91,32 @@ rq2.write_image("bus-stop-distribution.png")
 ftn_stops = pd.read_csv("data/ftn_stops.csv")
 overlap_most_arrivals_stops = []
 overlap_least_arrivals_stops = []
-for i in ftn_stops["stop_name"]:
-    if i in most_arrivals["stop_name"].values:
+for i in ftn_stops["stop_name2"]:
+    if i in most_arrivals["stop_name2"].values:
         overlap_most_arrivals_stops.append(i)
-    if i in least_arrivals["stop_name"].values:
+    if i in least_arrivals["stop_name2"].values:
         overlap_least_arrivals_stops.append(i)
-overlap_most = ftn_stops[ftn_stops["stop_name"].isin(
+overlap_most = ftn_stops[ftn_stops["stop_name2"].isin(
     overlap_most_arrivals_stops)]
-overlap_least = ftn_stops[ftn_stops["stop_name"].isin(
+overlap_least = ftn_stops[ftn_stops["stop_name2"].isin(
     overlap_least_arrivals_stops)]
 rq2.add_scatter(
     x=ftn_stops["stop_lon"], y=ftn_stops["stop_lat"],
     mode="markers", marker=dict(color="limegreen", size=12),
-    name="Not within 1/4mi of an FTN", text=ftn_stops["stop_name"],
+    name="Not within 1/4mi of an FTN", text=ftn_stops["stop_name2"],
     hovertemplate="%{text}<extra></extra>"
 )
 rq2.add_scatter(
     x=overlap_most["stop_lon"], y=overlap_most["stop_lat"],
     mode="markers", marker=dict(color="mediumpurple", size=12),
     name="In top 20 arrivals & not within 1/4mi of an FTN",
-    text=ftn_stops["stop_name"], hovertemplate="%{text}<extra></extra>"
+    text=ftn_stops["stop_name2"], hovertemplate="%{text}<extra></extra>"
 )
 rq2.add_scatter(
     x=overlap_least["stop_lon"], y=overlap_least["stop_lat"],
     mode="markers", marker=dict(color="red", size=12),
     name="In bottom 20 arrivals & not within 1/4mi of an FTN",
-    text=ftn_stops["stop_name"], hovertemplate="%{text}<extra></extra>"
+    text=ftn_stops["stop_name2"], hovertemplate="%{text}<extra></extra>"
 )
 rq2.update_layout(
     title="Bus Stop Distribution",

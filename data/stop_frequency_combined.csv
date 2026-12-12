@@ -1,41 +1,41 @@
-stop_id,stop_name,stop_lat,stop_lon,total_arrivals
-600,3rd Ave & Virginia St,47.6129951,-122.341743,2791
-420,3rd Ave & Virginia St,47.6124382,-122.34111,2692
-575,3rd Ave & Pike St,47.609642,-122.337585,2539
-558,3rd Ave & Seneca St,47.6070518,-122.335213,2340
-450,3rd Ave & Union St,47.6082535,-122.336548,2025
-538,3rd Ave & Columbia St,47.6040955,-122.332504,1973
-515,3rd Ave S & S Main St,47.6002388,-122.330376,1957
-430,3rd Ave & Pine St,47.6108971,-122.338966,1926
-468,3rd Ave & Seneca St,47.6064415,-122.3349,1869
-480,3rd Ave & Marion St,47.6049957,-122.333572,1831
-400,3rd Ave & Bell St,47.6142998,-122.344269,1730
-605,3rd Ave & Bell St,47.6151199,-122.345337,1723
-81301,Shoreline South/148th Station - Bay 2,47.7361488,-122.325119,1723
-1610,Prefontaine Pl S & Yesler Way,47.6016579,-122.329941,1671
-35317,Northgate Station - Bay 1,47.7028084,-122.328423,1629
-500,3rd Ave & James St,47.6028175,-122.331581,1532
-548,3rd Ave & Madison St,47.6055412,-122.333832,1384
-570,3rd Ave & Union St,47.6086884,-122.3367,1384
-11352,15th Ave NE & NE 42nd St,47.6586685,-122.311905,1377
-10914,15th Ave NE & NE Campus Pkwy,47.6564217,-122.312164,1375
-39464,55th Ave SW & SW Dakota St,47.5669441,-122.402718,3
-39463,SW Genesee St & 55th Ave SW,47.5649872,-122.402679,3
-39461,SW Genesee St & 51st Ave SW,47.5648689,-122.396614,3
-39460,SW Genesee St & 49th Ave SW,47.5648651,-122.394936,3
-32013,44th Ave SW & SW Alaska St - Bay 5,47.5614738,-122.388039,3
-58139,S 194th Way & 58th Pl S,47.4275398,-122.264,2
-46819,75th Ave SW & SW 256th St,47.3747902,-122.427666,2
-16330,Meridian Ave N & N 150th St,47.7375755,-122.334473,2
-81294,1st Ave NE & NE 140th St,47.730999,-122.328773,2
-58135,S 194th St & 62nd Ave S,47.4284401,-122.257362,2
-58137,58th Pl S & Russell Rd,47.4246635,-122.26474,2
-82718,I-405 & SE 8th St,47.6034737,-122.184975,1
-55940,S Dearborn St & Corwin Pl S,47.5957489,-122.314301,1
-55875,S Dearborn St & Corwin Pl S,47.59589,-122.313873,1
-67655,Bellevue Transit Center - Bay 8,47.6155014,-122.194389,1
-70691,120th Ave NE & NE 80th St,47.675766,-122.180344,1
-70694,NE 80th St & 120th Ave NE,47.6753578,-122.180016,1
-64870,SE Allen Rd & SE Newport Way,47.5715485,-122.158417,1
-74463,112th Ave NE & NE 19 St,47.6271935,-122.191055,1
-64760,SE Allen Rd & SE Newport Way,47.57164,-122.158569,1
+stop_id,stop_name,stop_lat,stop_lon,total_arrivals,stop_name2
+600,3rd Ave & Virginia St,47.6129951,-122.341743,2791,3rd Ave & Virginia St
+420,3rd Ave & Virginia St,47.6124382,-122.34111,2692,3rd Ave & Virginia St (2)
+575,3rd Ave & Pike St,47.609642,-122.337585,2539,3rd Ave & Pike St
+558,3rd Ave & Seneca St,47.6070518,-122.335213,2340,3rd Ave & Seneca St
+450,3rd Ave & Union St,47.6082535,-122.336548,2025,3rd Ave & Union St
+538,3rd Ave & Columbia St,47.6040955,-122.332504,1973,3rd Ave & Columbia St
+515,3rd Ave S & S Main St,47.6002388,-122.330376,1957,3rd Ave S & S Main St
+430,3rd Ave & Pine St,47.6108971,-122.338966,1926,3rd Ave & Pine St
+468,3rd Ave & Seneca St,47.6064415,-122.3349,1869,3rd Ave & Seneca St (2)
+480,3rd Ave & Marion St,47.6049957,-122.333572,1831,3rd Ave & Marion St
+400,3rd Ave & Bell St,47.6142998,-122.344269,1730,3rd Ave & Bell St
+605,3rd Ave & Bell St,47.6151199,-122.345337,1723,3rd Ave & Bell St (2)
+81301,Shoreline South/148th Station - Bay 2,47.7361488,-122.325119,1723,Shoreline South/148th Station - Bay 2
+1610,Prefontaine Pl S & Yesler Way,47.6016579,-122.329941,1671,Prefontaine Pl S & Yesler Way
+35317,Northgate Station - Bay 1,47.7028084,-122.328423,1629,Northgate Station - Bay 1
+500,3rd Ave & James St,47.6028175,-122.331581,1532,3rd Ave & James St
+548,3rd Ave & Madison St,47.6055412,-122.333832,1384,3rd Ave & Madison St
+570,3rd Ave & Union St,47.6086884,-122.3367,1384,3rd Ave & Union St (2)
+11352,15th Ave NE & NE 42nd St,47.6586685,-122.311905,1377,15th Ave NE & NE 42nd St
+10914,15th Ave NE & NE Campus Pkwy,47.6564217,-122.312164,1375,15th Ave NE & NE Campus Pkwy
+39464,55th Ave SW & SW Dakota St,47.5669441,-122.402718,3,55th Ave SW & SW Dakota St (2)
+39463,SW Genesee St & 55th Ave SW,47.5649872,-122.402679,3,SW Genesee St & 55th Ave SW
+39461,SW Genesee St & 51st Ave SW,47.5648689,-122.396614,3,SW Genesee St & 51st Ave SW (2)
+39460,SW Genesee St & 49th Ave SW,47.5648651,-122.394936,3,SW Genesee St & 49th Ave SW (2)
+32013,44th Ave SW & SW Alaska St - Bay 5,47.5614738,-122.388039,3,44th Ave SW & SW Alaska St - Bay 5
+58139,S 194th Way & 58th Pl S,47.4275398,-122.264,2,S 194th Way & 58th Pl S
+46819,75th Ave SW & SW 256th St,47.3747902,-122.427666,2,75th Ave SW & SW 256th St
+16330,Meridian Ave N & N 150th St,47.7375755,-122.334473,2,Meridian Ave N & N 150th St
+81294,1st Ave NE & NE 140th St,47.730999,-122.328773,2,1st Ave NE & NE 140th St
+58135,S 194th St & 62nd Ave S,47.4284401,-122.257362,2,S 194th St & 62nd Ave S
+58137,58th Pl S & Russell Rd,47.4246635,-122.26474,2,58th Pl S & Russell Rd
+82718,I-405 & SE 8th St,47.6034737,-122.184975,1,I-405 & SE 8th St
+55940,S Dearborn St & Corwin Pl S,47.5957489,-122.314301,1,S Dearborn St & Corwin Pl S
+55875,S Dearborn St & Corwin Pl S,47.59589,-122.313873,1,S Dearborn St & Corwin Pl S (2)
+67655,Bellevue Transit Center - Bay 8,47.6155014,-122.194389,1,Bellevue Transit Center - Bay 8
+70691,120th Ave NE & NE 80th St,47.675766,-122.180344,1,120th Ave NE & NE 80th St
+70694,NE 80th St & 120th Ave NE,47.6753578,-122.180016,1,NE 80th St & 120th Ave NE
+64870,SE Allen Rd & SE Newport Way,47.5715485,-122.158417,1,SE Allen Rd & SE Newport Way
+74463,112th Ave NE & NE 19 St,47.6271935,-122.191055,1,112th Ave NE & NE 19 St
+64760,SE Allen Rd & SE Newport Way,47.57164,-122.158569,1,SE Allen Rd & SE Newport Way (2)
